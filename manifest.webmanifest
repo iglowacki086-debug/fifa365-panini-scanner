@@ -1,0 +1,10 @@
+{
+  "name": "FIFA 365 Panini Scanner",
+  "short_name": "Panini Scanner",
+  "description": "Skaner i organizer kolekcji kart FIFA 365 Panini",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#081326",
+  "icons": [{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

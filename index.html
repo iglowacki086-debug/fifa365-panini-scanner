@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081326">
+  <meta name="description" content="FIFA 365 Panini 2027 — skaner i organizer kolekcji kart.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <title>FIFA 365 Scanner</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07111f;--panel:#101f33;--panel2:#172a43;--line:#29415f;--muted:#9bb0c9;--blue:#48a4ff;--cyan:#42d5d0;--white:#f4f8ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#122844 0,#07111f 55%);color:var(--white);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    .wrap{max-width:760px;margin:auto;padding:20px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 22px}
+    .brand{font-weight:900;letter-spacing:.06em;font-size:20px}.sub{color:var(--muted);font-size:11px;letter-spacing:.14em}.pill{border:1px solid #23664f;color:#83e7b6;background:#12392f;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700}
+    h1{font-size:27px;line-height:1.15;margin:6px 0 8px}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted)}.small{font-size:12px}
+    .panel{background:linear-gradient(145deg,rgba(23,42,67,.96),rgba(13,27,45,.98));border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0003}
+    .scanbox{border:1px dashed #47709b;background:#0a192b;border-radius:18px;padding:22px 14px;text-align:center}
+    .scanicon{font-size:42px;margin-bottom:8px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:13px 16px;background:linear-gradient(90deg,#1685f7,#16b6c6);color:#001427;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none}
+    .btn.secondary{background:#203954;color:#e8f3ff;border:1px solid #3b5a7c}.btn.full{width:100%;margin-top:12px}
+    input{width:100%;background:#081729;color:white;border:1px solid #34516f;border-radius:12px;padding:13px;margin:6px 0 12px;font:inherit;min-width:0}
+    label{font-size:13px;color:#c5d5e8;font-weight:650}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.preview{display:none;width:100%;max-height:300px;object-fit:contain;background:#07111f;border-radius:14px;margin-top:12px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0b1a2c;border:1px solid #2a4260;border-radius:14px;padding:12px}.stat b{display:block;font-size:20px;margin-top:5px}.stat span{font-size:11px;color:var(--muted)}
+    .notice{border-left:3px solid #e8b44c;background:#342b19;color:#f7dfaa;padding:12px;border-radius:9px;font-size:12px;line-height:1.5}
+    .offer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #263d58}.offer:last-child{border:0}.offer a{color:#7dc2ff;text-decoration:none;font-weight:700}
+    .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#0b1a2c;border:1px solid #263d58;border-radius:13px;margin:8px 0}
+    .tabs{position:fixed;bottom:0;left:0;right:0;background:#081525ed;backdrop-filter:blur(16px);border-top:1px solid #29415f;display:flex;justify-content:center;gap:8px;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom))}
+    .tab{flex:1;max-width:230px;background:transparent;border:0;color:#9bb0c9;padding:9px 5px;border-radius:12px;font-weight:700}.tab.active{background:#1b3552;color:white}
+    .hidden{display:none!important}.section{display:none}.section.active{display:block}
+    @media(max-width:420px){.wrap{padding:16px 12px 95px}.grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:17px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="brand">PANINI 365 <span style="color:#49aaff">SCANNER</span></div><div class="sub">FIFA 365 • 2027 COLLECTION</div></div>
+    <span class="pill">ANDROID PWA</span>
+  </header>
+
+  <main>
+    <section id="scanner" class="section active">
+      <h1>Sprawdź wartość swojej karty</h1>
+      <p class="muted">Dodaj zdjęcie, wpisz dane karty i porównaj dostępne oferty.</p>
+      <div class="panel">
+        <h2>📷 Skaner karty</h2>
+        <div class="scanbox">
+          <div class="scanicon">▣</div>
+          <strong>Dodaj zdjęcie karty</strong>
+          <p class="muted small">Na Androidzie możesz zrobić zdjęcie aparatem lub wybrać je z galerii.</p>
+          <label class="btn" for="photo">Otwórz aparat / galerię</label>
+          <input id="photo" type="file" accept="image/*" capture="environment" class="hidden">
+          <img id="preview" class="preview" alt="Podgląd zdjęcia karty">
+        </div>
+        <p class="notice" style="margin-top:14px">W tej wersji zdjęcie jest podglądem — automatyczne rozpoznawanie zawodnika (AI/OCR) wymaga podłączenia usługi rozpoznawania. Nie zgadujemy danych ze zdjęcia.</p>
+      </div>
+      <div class="panel">
+        <h2>🔎 Dane karty</h2>
+        <label for="player">Zawodnik / nazwa karty</label><input id="player" placeholder="Np. Mateus Nunes">
+        <div class="grid">
+          <div><label for="number">Numer karty</label><input id="number" placeholder="Np. 79"></div>
+          <div><label for="variant">Seria / wariant</label><input id="variant" placeholder="Np. AD Core"></div>
+        </div>
+        <label for="condition">Stan karty</label>
+        <input id="condition" placeholder="Np. bardzo dobry, bez uszkodzeń">
+        <button id="search" class="btn full">Porównaj ceny ofert ↗</button>
+        <button id="save" class="btn secondary full">☆ Zapisz w mojej kolekcji</button>
+      </div>
+      <div id="results" class="panel hidden">
+        <h2>Wycena i źródła</h2>
+        <div class="notice">Poniżej otwierają się wyszukiwania ofert. Ceny z ofert nie są tym samym co potwierdzone ceny sprzedanych kart.</div>
+        <div id="marketplaces"></div>
+        <h2 style="margin-top:18px">Kalkulator średniej</h2>
+        <p class="muted small">Wpisz ceny porównywalnych ofert znalezionych dla dokładnie tej samej karty.</p>
+        <div class="grid">
+          <div><label for="p1">Oferta 1 (zł)</label><input id="p1" type="number" min="0" step="0.01" placeholder="0.00"></div>
+          <div><label for="p2">Oferta 2 (zł)</label><input id="p2" type="number" min="0" step="0.01" placeholder="0.00"></div>
+          <div><label for="p3">Oferta 3 (zł)</label><input id="p3" type="number" min="0" step="0.01" placeholder="0.00"></div>
+          <div><label for="p4">Oferta 4 (zł)</label><input id="p4" type="number" min="0" step="0.01" placeholder="0.00"></div>
+        </div>
+        <button id="calc" class="btn full">Oblicz średnią i zakres</button>
+        <div id="calculated" class="stats" style="margin-top:12px">
+          <div class="stat"><span>Najniższa</span><b>—</b></div><div class="stat"><span>Średnia</span><b>—</b></div><div class="stat"><span>Najwyższa</span><b>—</b></div>
+        </div>
+        <p class="muted small">To kalkulator wpisanych cen, nie automatyczna wycena rynkowa.</p>
+      </div>
+    </section>
+
+    <section id="collection" class="section">
+      <h1>Moja kolekcja</h1><p class="muted">Karty zapisane na tym urządzeniu.</p>
+      <div class="panel"><div id="cards"><p class="muted">Nie zapisano jeszcze żadnych kart.</p></div></div>
+    </section>
+
+    <section id="about" class="section">
+      <h1>O aplikacji</h1>
+      <div class="panel">
+        <h2>FIFA 365 Panini 2027 Scanner</h2>
+        <p class="muted">Mobilny organizer kolekcji i pomocnik w porównywaniu cen kart.</p>
+        <div class="notice">Wersja 0.1: aparat/wybór zdjęcia, zapisywanie kolekcji lokalnie, linki do wyszukiwania ofert i kalkulator cen. Automatyczne AI oraz pobieranie cen przez API wymagają konfiguracji usług i kluczy dostępu.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="tabs">
+  <button class="tab active" data-tab="scanner">▣ Skaner</button>
+  <button class="tab" data-tab="collection">▤ Kolekcja</button>
+  <button class="tab" data-tab="about">ⓘ Info</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+let photoData="";
+$("photo").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{photoData=r.result;$("preview").src=photoData;$("preview").style.display="block";$("aiScan").disabled=false;$("scanStatus").textContent="Zdjęcie gotowe do analizy."};r.readAsDataURL(f)});
+$("aiScan").addEventListener("click",async()=>{if(!photoData)return;const b=$("aiScan");b.disabled=true;$("scanStatus").textContent="AI analizuje zdjęcie…";try{const res=await fetch("/api/scan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:photoData})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Błąd usługi AI");$("player").value=data.player||"";$("number").value=data.number||"";$("variant").value=data.variant||"";$("scanStatus").textContent="Rozpoznawanie zakończone. Sprawdź dane przed wyceną. Pewność: "+(data.confidence||"nieokreślona")+". "+(data.notes||"");}catch(err){$("scanStatus").textContent="Nie udało się rozpoznać karty: "+err.message+" Możesz wpisać dane ręcznie."}finally{b.disabled=false}});
+
+function details(){return {player:$("player").value.trim(),number:$("number").value.trim(),variant:$("variant").value.trim(),condition:$("condition").value.trim()}}
+function query(){const d=details();return [d.player,d.number,d.variant,"Panini FIFA 365 2027"].filter(Boolean).join(" ")}
+$("search").addEventListener("click",()=>{const q=query();if(!details().player&&!details().number){alert("Wpisz nazwę zawodnika lub numer karty.");return}
+ const enc=encodeURIComponent(q);const places=[["Allegro","https://allegro.pl/listing?string="+enc],["eBay","https://www.ebay.com/sch/i.html?_nkw="+enc],["OLX","https://www.olx.pl/oferty/q-"+enc+"/"],["Cardmarket","https://www.cardmarket.com/en/Search?searchString="+enc]];
+ $("marketplaces").innerHTML='<p class="muted small">Pobieranie wyników z eBay API…</p>'+places.map(([n,u])=>`<div class="offer"><strong>${n}</strong><a href="${u}" target="_blank" rel="noopener">Otwórz wyszukiwanie ↗</a></div>`).join("");
+ $("results").classList.remove("hidden");$("results").scrollIntoView({behavior:"smooth"});
+ try{const r=await fetch("/api/prices",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Nie udało się pobrać cen");const items=d.items||[];const prices=items.map(x=>Number(x.price)).filter(x=>Number.isFinite(x)&&x>0);let summary="";if(prices.length){const fmt=n=>n.toLocaleString("pl-PL",{style:"currency",currency:d.currency||"EUR"});summary=`<div class="stats"><div class="stat"><span>Najniższa</span><b>${fmt(Math.min(...prices))}</b></div><div class="stat"><span>Średnia</span><b>${fmt(prices.reduce((a,b)=>a+b,0)/prices.length)}</b></div><div class="stat"><span>Najwyższa</span><b>${fmt(Math.max(...prices))}</b></div></div>`}else summary='<p class="muted small">Brak ofert z API lub integracja eBay nie została skonfigurowana.</p>';const listing=items.slice(0,8).map(x=>`<div class="offer"><div><strong>${escapeHtml(x.title)}</strong><div class="muted small">${escapeHtml(x.condition||"Stan niepodany")}</div></div><div style="text-align:right"><strong>${Number(x.price).toLocaleString("pl-PL",{minimumFractionDigits:2,maximumFractionDigits:2})} ${escapeHtml(x.currency||d.currency||"")}</strong><br><a href="${x.url}" target="_blank" rel="noopener">Oferta ↗</a></div></div>`).join("");$("marketplaces").innerHTML=summary+`<p class="muted small">${items.length} wyników eBay. Ceny dotyczą aktywnych ofert, nie potwierdzonych transakcji.</p>`+listing+places.map(([n,u])=>`<div class="offer"><strong>${n}</strong><a href="${u}" target="_blank" rel="noopener">Otwórz wyszukiwanie ↗</a></div>`).join("");}catch(err){$("marketplaces").innerHTML='<p class="notice">'+escapeHtml(err.message)+'</p>'+places.map(([n,u])=>`<div class="offer"><strong>${n}</strong><a href="${u}" target="_blank" rel="noopener">Otwórz wyszukiwanie ↗</a></div>`).join("")}
+
+});
+$("calc").addEventListener("click",()=>{const vals=["p1","p2","p3","p4"].map(id=>Number($(id).value)).filter(v=>Number.isFinite(v)&&v>0);const box=$("calculated");if(!vals.length){alert("Wpisz przynajmniej jedną cenę.");return}
+ const min=Math.min(...vals),max=Math.max(...vals),avg=vals.reduce((a,b)=>a+b,0)/vals.length;const fmt=n=>n.toLocaleString("pl-PL",{style:"currency",currency:"PLN"});box.innerHTML=`<div class="stat"><span>Najniższa</span><b>${fmt(min)}</b></div><div class="stat"><span>Średnia</span><b>${fmt(avg)}</b></div><div class="stat"><span>Najwyższa</span><b>${fmt(max)}</b></div>`;
+});
+function getCards(){try{return JSON.parse(localStorage.getItem("panini365cards")||"[]")}catch{return []}}
+function renderCards(){const c=getCards();$("cards").innerHTML=c.length?c.map((x,i)=>`<div class="item"><div><strong>${escapeHtml(x.player||"Nieznana karta")}</strong><div class="muted small">Nr: ${escapeHtml(x.number||"—")} • ${escapeHtml(x.variant||"bez wariantu")}</div></div><button class="btn secondary" data-remove="${i}">Usuń</button></div>`).join(""):'<p class="muted">Nie zapisano jeszcze żadnych kart.</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("save").addEventListener("click",()=>{const d=details();if(!d.player&&!d.number){alert("Wpisz nazwę lub numer karty.");return}const c=getCards();c.push(d);localStorage.setItem("panini365cards",JSON.stringify(c));renderCards();alert("Zapisano kartę w kolekcji na tym urządzeniu.")});
+$("cards").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b)return;const c=getCards();c.splice(Number(b.dataset.remove),1);localStorage.setItem("panini365cards",JSON.stringify(c));renderCards()});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="collection")renderCards()}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+</script>
+</body></html>
